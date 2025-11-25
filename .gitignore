@@ -1,2 +1,5 @@
+*.h264
+*.mp4
+*.ogg
 /.idea/
 /target/
