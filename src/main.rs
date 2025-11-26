@@ -6,6 +6,7 @@ use std::sync::Arc;
 use std::time::Duration;
 use tokio::sync::Notify;
 use tokio::sync::mpsc::Sender;
+use tokio::time;
 use tracing::metadata::LevelFilter;
 use tracing::{error, info, instrument};
 use tracing_subscriber::{EnvFilter, FmtSubscriber};
@@ -206,7 +207,7 @@ async fn send_video(
     info!("Play video file from disk {filename}");
 
     // 30 fps?
-    let mut ticker = tokio::time::interval(Duration::from_millis(33));
+    let mut ticker = time::interval(Duration::from_millis(33));
     loop {
         let nal = match h264.next_nal() {
             Ok(nal) => nal,
@@ -241,7 +242,7 @@ async fn send_audio(
     notify_start.notified().await;
     info!("Play audio file from disk {filename}");
 
-    let mut ticker = tokio::time::interval(Duration::from_millis(200));
+    let mut ticker = time::interval(Duration::from_millis(200));
     let mut last_granule: u64 = 0;
     while let Ok((page_data, page_header)) = ogg.parse_next_page() {
         let sample_count = page_header.granule_position - last_granule;
