@@ -3,7 +3,15 @@ name = "video"
 version = "0.1.0"
 edition = "2024"
 
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+path = "src/main.rs"
+name = "video"
+
 [dependencies]
+clap = { version = "4", features = ["derive"] }
 thiserror = "2"
 tokio = { version = "1", features = ["tracing"] }
 tracing = "0.1"
